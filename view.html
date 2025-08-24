@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submitted Data</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+  <h2></h2>
+  <table id="dataTable" border="1" cellpadding="5">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Created At</th></tr>
+  </table>
+  <br>
+  <button onclick="window.print()">Print</button>
+
+  <script>
+    // Fetch data from API
+    fetch('/api/view')
+      .then(res => res.json())
+      .then(data => {
+        const table = document.getElementById('dataTable');
+        data.forEach(row => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${row.id}</td>
+            <td>${row.name}</td>
+            <td>${row.email}</td>
+            <td>${row.created_at}</td>
+          `;
+          table.appendChild(tr);
+        });
+      });
+  </script>
+</body>
+</html>
